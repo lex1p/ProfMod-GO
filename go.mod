@@ -1,3 +1,3 @@
-module github.com/lex1p/profmodgov
+module github.com/lex1p/profmod-go
 
 go 1.27.4
