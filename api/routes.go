@@ -19,7 +19,9 @@ func Routes()  {
 	 mux := http.NewServeMux();
 
 	 mux.HandleFunc("GET /sanitize/{badword}", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Content-Type", "application/json");
+		w.Header().Set("Access-Control-Allow-Origin", "http://127.0.0.1:5500")
+ 
 
 		if r.Method != http.MethodGet{
 			fmt.Fprintf(w, "Method not allowed: %s", r.Method)
@@ -52,7 +54,7 @@ func Routes()  {
 	 port := os.Getenv("PORT")
 	 
 	 if port == ""{
-		port = "5050"
+		port = "8080"
 	}
 
 	fmt.Println(port)
