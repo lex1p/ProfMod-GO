@@ -1,6 +1,9 @@
 package app
+
 import (
+	"regexp"
 	"strings"
+
 	"github.com/lex1p/profmod-go/src"
 )
 
@@ -41,9 +44,12 @@ func (p *ProfMod) Show(badWord string) []string {
 func (p *ProfMod) Sanitize(badWord string) string {
 	p.Test(badWord);
 	depharasedSentnece := badWord
-
+	// lowered:= strings.ToLower(depharasedSentnece)
+	
 	for _,phrase := range profaneList{
-		depharasedSentnece = strings.ReplaceAll(depharasedSentnece, phrase, "*****")
+		regex:= regexp.MustCompile(`(?i)\b`+ regexp.QuoteMeta(phrase)+ `\b`)
+
+		depharasedSentnece = regex.ReplaceAllString(depharasedSentnece, "*****")
 		
 	}
 	return  depharasedSentnece

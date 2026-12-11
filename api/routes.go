@@ -3,14 +3,16 @@ package api
 import (
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
+	"os"
 
 	"github.com/lex1p/profmod-go/app"
 )
 
 type response struct {
-	Content string 
-	Status int 
+	Content string `json:"content"`
+	Status int `json:"status"`
 }
 
 func Routes()  {
@@ -32,6 +34,8 @@ func Routes()  {
 			Content: sanitize.Sanitize(badWord),
 			Status: http.StatusOK,
 		}
+
+		
 		
 
 		err := json.NewEncoder(w).Encode(resp);
@@ -43,6 +47,15 @@ func Routes()  {
 		}
 	 })
 
-	 http.ListenAndServe(":5050", mux);
+	 
+
+	 port := os.Getenv("PORT")
+	 
+	 if port == ""{
+		port = "5050"
+	}
+
+	fmt.Println(port)
+	log.Fatal(http.ListenAndServe(":"+port, mux))
 }
 
